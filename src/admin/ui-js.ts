@@ -18,13 +18,13 @@ const I18N = String.raw`
  selected_n:'已選取 {0} 筆',bulk_delete:'刪除所選',clear_sel:'取消選取',bulk_confirm:'要刪除選取的 {0} 筆資料嗎?此操作無法復原。',bulk_done:'已刪除 {0} 筆',
  export:'匯出',import:'匯入',
  d_new:'新增項目',d_edit:'編輯項目',fmt_json:'格式化',min_json:'壓縮',copy_data:'複製內容',invalid_json:'不是有效的 JSON',json_ok:'JSON 有效',lang_json:'JSON',lang_text:'純文字',mon_loading:'編輯器載入中…',mon_fallback:'無法載入進階編輯器,已改用一般文字框。',
- snippet:'程式碼範例',snip_action:'動作',snip_lang:'語言',snip_copy:'複製範例',snip_note:'範例中的 YOUR_HASH_TOKEN 與 YOUR_SALT 請換成實際值。',
+ snippet:'程式碼範例',snip_action:'動作',snip_lang:'語言',snip_copy:'複製範例',snip_note:'範例已帶入後台目前設定的 HashToken 與 Salt(尚未設定時顯示 YOUR_HASH_TOKEN 佔位)。含密鑰的範例請勿貼到公開位置。',
  ex_title:'匯出資料',ex_format:'格式',ex_start:'開始匯出',ex_warn:'匯出會讀取整個資料表,每列消耗 1 次讀取額度。',ex_progress:'已匯出 {0} 筆…',ex_done:'匯出完成:{0} 筆',ex_cap:'已達上限 {0} 筆,請縮小範圍分批匯出',ex_empty:'這個資料表沒有資料',
  im_title:'匯入資料',im_file:'選擇檔案(JSON 或 CSV)',im_mode:'遇到相同 Group/Id 時',im_skip:'略過(保留現有)',im_overwrite:'覆蓋',im_preview:'解析結果:{0} 筆有效,{1} 筆無效',im_start:'開始匯入',
  im_warn:'匯入會消耗寫入額度(每筆約 1–2 次)。',im_hint:'JSON:物件陣列,欄位 group / id / data / ext1-3(也接受 PartitionKey / RowKey / Data / Ext1-3)。CSV:第一列為欄位名稱。',im_progress:'已處理 {0} / {1} 筆…',im_done:'匯入完成:處理 {0} 筆,實際寫入 {1} 筆',im_none:'檔案中沒有可匯入的資料',im_bad_file:'無法解析檔案',
  tl_title:'API 簽章測試',tl_hint:'用目前的 HashToken 與 Salt 產生簽章,並可直接對本站送出請求、驗證回應簽章。',tl_endpoint:'端點',tl_sign:'計算簽章',tl_send:'送出請求',tl_write_warn:'此端點會寫入或刪除真實資料,確定要送出嗎?',
  tl_req:'請求內容',tl_resp:'回應',tl_verify_ok:'回應簽章正確',tl_verify_bad:'回應簽章不符',tl_verify_na:'無法驗證(回應不是成功結果)',tl_sigline:'簽章',tl_code:'程式碼範例',tl_need_hash:'尚未設定 HashToken,請先到「安全設定」。',
- docs_dl:'下載 FALI-API-GUIDE.md',docs_hint:'把這份檔案交給開發者或 coding agent(文件內容為英文)。',
+ docs_dl:'下載英文版 FALI-API-GUIDE.md',docs_dl_zh:'下載中文版 FALI-API-GUIDE.zh-TW.md',docs_copy:'複製全文(可直接貼給 AI)',docs_hint:'把檔案或全文交給開發者或 coding agent 當作提示(prompt)使用;下方預覽會跟著介面語言切換。',
  pw_changed:'密碼已變更',table_created:'資料表已建立',table_deleted:'資料表已刪除',created:'已新增',saved:'已儲存',deleted:'已刪除',
  new_table_name:'新資料表名稱',confirm_del_table:'要刪除空的資料表「{0}」嗎?',confirm_del_item:'要刪除這筆資料嗎?',pw_mismatch:'兩次輸入的新密碼不一致',
  kb_title:'快捷鍵',kb_search:'聚焦搜尋(資料頁)',kb_new:'新增資料(資料頁)',kb_help:'顯示快捷鍵',kb_esc:'關閉視窗',
@@ -54,13 +54,13 @@ en:{
  selected_n:'{0} selected',bulk_delete:'Delete selected',clear_sel:'Clear selection',bulk_confirm:'Delete the {0} selected items? This cannot be undone.',bulk_done:'Deleted {0} items',
  export:'Export',import:'Import',
  d_new:'New item',d_edit:'Edit item',fmt_json:'Format',min_json:'Minify',copy_data:'Copy data',invalid_json:'Not valid JSON',json_ok:'Valid JSON',lang_json:'JSON',lang_text:'Plain text',mon_loading:'Loading editor…',mon_fallback:'The advanced editor could not be loaded; using a plain text box.',
- snippet:'Code snippet',snip_action:'Action',snip_lang:'Language',snip_copy:'Copy snippet',snip_note:'Replace YOUR_HASH_TOKEN and YOUR_SALT with the real values.',
+ snippet:'Code snippet',snip_action:'Action',snip_lang:'Language',snip_copy:'Copy snippet',snip_note:'Snippets use the HashToken and Salt currently configured in Security (YOUR_HASH_TOKEN is shown if none is set). Do not paste snippets containing secrets in public places.',
  ex_title:'Export data',ex_format:'Format',ex_start:'Start export',ex_warn:'Export reads the whole table; each row uses 1 read of your quota.',ex_progress:'Exported {0} rows…',ex_done:'Export finished: {0} rows',ex_cap:'Reached the {0}-row limit; narrow the scope and export in parts',ex_empty:'This table has no data',
  im_title:'Import data',im_file:'Choose a file (JSON or CSV)',im_mode:'When Group/Id already exists',im_skip:'Skip (keep existing)',im_overwrite:'Overwrite',im_preview:'Parsed: {0} valid, {1} invalid',im_start:'Start import',
  im_warn:'Import uses write quota (about 1-2 per row).',im_hint:'JSON: array of objects with group / id / data / ext1-3 (PartitionKey / RowKey / Data / Ext1-3 also accepted). CSV: first row is the header.',im_progress:'Processed {0} / {1} rows…',im_done:'Import finished: {0} processed, {1} actually written',im_none:'No importable rows in the file',im_bad_file:'Could not parse the file',
  tl_title:'API signature tester',tl_hint:'Generates signatures with the current HashToken and Salt, can send the request to this server and verifies the response signature.',tl_endpoint:'Endpoint',tl_sign:'Compute signature',tl_send:'Send request',tl_write_warn:'This endpoint writes or deletes real data. Send it?',
  tl_req:'Request',tl_resp:'Response',tl_verify_ok:'Response signature is valid',tl_verify_bad:'Response signature mismatch',tl_verify_na:'Cannot verify (not a success response)',tl_sigline:'Signature',tl_code:'Code snippet',tl_need_hash:'No HashToken is configured yet; set one in Security first.',
- docs_dl:'Download FALI-API-GUIDE.md',docs_hint:'Give this file to a developer or coding agent.',
+ docs_dl:'Download English FALI-API-GUIDE.md',docs_dl_zh:'Download Chinese FALI-API-GUIDE.zh-TW.md',docs_copy:'Copy full text (paste into an AI)',docs_hint:'Give the file or its text to a developer or coding agent as a prompt; the preview below follows the UI language.',
  pw_changed:'Password changed',table_created:'Table created',table_deleted:'Table deleted',created:'Created',saved:'Saved',deleted:'Deleted',
  new_table_name:'New table name',confirm_del_table:'Delete empty table "{0}"?',confirm_del_item:'Delete this item?',pw_mismatch:'New passwords do not match',
  kb_title:'Keyboard shortcuts',kb_search:'Focus search (Data page)',kb_new:'New item (Data page)',kb_help:'Show shortcuts',kb_esc:'Close dialog',
@@ -146,7 +146,7 @@ function renderRoute(){
 function renderCurrent(){
   if(!state.route)return;$('pageTitle').textContent=$('appShell').classList.contains('hidden')?t('title'):t('nav_'+state.route);
   if(state.route==='overview')renderOverview();else if(state.route==='data'){renderChips();renderRows()}
-  else if(state.route==='security')renderSettings();else if(state.route==='tools')renderToolOut();
+  else if(state.route==='security')renderSettings();else if(state.route==='tools')renderToolOut();else if(state.route==='docs')renderDocs();
 }
 
 /* auth */
@@ -299,14 +299,16 @@ var EP={update:{path:'/api/Op/Update',fields:['Table','Group','Id','Data','Ext1'
 function shq(s){return "'"+String(s).replace(/'/g,"'\\''")+"'"}
 function csq(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\r/g,'\\r').replace(/\n/g,'\\n')+'"'}
 function pyv(v){return v===null?'None':JSON.stringify(v)}
+function creds(){var s=state.settings;return {token:(s&&s.hashToken&&s.hashToken.value)||'YOUR_HASH_TOKEN',salt:(s&&s.salt&&s.salt.value)||'no2don'}}
+function ensureCreds(){return api('GET','/cp/api/settings').then(function(r){state.settings=r}).catch(function(){})}
 function snippet(lang,endpoint,f){
-  var e=EP[endpoint],origin=location.origin,body={},signTable=f.Table||'';
+  var cr=creds(),e=EP[endpoint],origin=location.origin,body={},signTable=f.Table||'';
   if((endpoint==='getfulldata'||endpoint==='isdataexist')&&!signTable)signTable='maindata';
   e.fields.forEach(function(k){var v=f[k];body[k]=(v===undefined||v==='')?(k==='Table'||k==='Group'||k==='Id'||k==='Data'?(v===undefined?'':v):null):v});
   var url=origin+e.path,L=[],expr;
   if(lang==='curl'){
     var tbl=shq(signTable);
-    L.push("HASH_TOKEN='YOUR_HASH_TOKEN'; SALT='YOUR_SALT'   # default salt: no2don");
+    L.push('HASH_TOKEN='+shq(cr.token)+'; SALT='+shq(cr.salt));
     if(e.kind==='data'){L.push('GROUP='+shq(f.Group||'')+'; ID='+shq(f.Id||'')+'; TABLE='+tbl);L.push('SIGN=$(printf \'%s\' "\${TABLE}\${GROUP}\${ID},\${HASH_TOKEN}\${SALT}" | md5sum | cut -d\' \' -f1)')}
     else{L.push('TABLE='+tbl);L.push('SIGN=$(printf \'%s\' "\${TABLE},\${HASH_TOKEN}\${SALT}" | md5sum | cut -d\' \' -f1)')}
     var bj=JSON.parse(JSON.stringify(body));bj.Sign='__SIGN__';
@@ -314,7 +316,7 @@ function snippet(lang,endpoint,f){
     L.push('  -d "$(printf \'%s\' '+shq(JSON.stringify(bj))+' | sed "s/__SIGN__/$SIGN/")"');
   }else if(lang==='js'){
     L.push("import { createHash } from 'node:crypto';");
-    L.push("const HASH_TOKEN = 'YOUR_HASH_TOKEN', SALT = 'YOUR_SALT'; // default salt: no2don");
+    L.push('const HASH_TOKEN = '+JSON.stringify(cr.token)+', SALT = '+JSON.stringify(cr.salt)+';');
     L.push("const md5 = (s) => createHash('md5').update(s + SALT, 'utf8').digest('hex');");
     L.push('const body = '+JSON.stringify(body,null,2)+';');
     expr=e.kind==='data'?JSON.stringify(signTable)+" + body.Group + body.Id + ',' + HASH_TOKEN":JSON.stringify(signTable)+" + ',' + HASH_TOKEN";
@@ -323,7 +325,7 @@ function snippet(lang,endpoint,f){
     L.push('console.log(await res.json());');
   }else if(lang==='python'){
     L.push('import hashlib, requests');
-    L.push("HASH_TOKEN, SALT = 'YOUR_HASH_TOKEN', 'YOUR_SALT'  # default salt: no2don");
+    L.push('HASH_TOKEN, SALT = '+JSON.stringify(cr.token)+', '+JSON.stringify(cr.salt));
     L.push("md5 = lambda s: hashlib.md5((s + SALT).encode('utf-8')).hexdigest()");
     L.push('body = {'+Object.keys(body).map(function(k){return JSON.stringify(k)+': '+pyv(body[k])}).join(', ')+'}');
     expr=e.kind==='data'?JSON.stringify(signTable)+' + body["Group"] + body["Id"] + "," + HASH_TOKEN':JSON.stringify(signTable)+' + "," + HASH_TOKEN';
@@ -331,7 +333,7 @@ function snippet(lang,endpoint,f){
     L.push('print(requests.post('+JSON.stringify(url)+', json=body).json())');
   }else{
     L.push('using System.Net.Http.Json; using System.Security.Cryptography; using System.Text;');
-    L.push('const string HashToken = "YOUR_HASH_TOKEN", Salt = "YOUR_SALT"; // default salt: no2don');
+    L.push('const string HashToken = '+csq(cr.token)+', Salt = '+csq(cr.salt)+';');
     L.push('static string Md5(string s) => Convert.ToHexString(MD5.HashData(Encoding.UTF8.GetBytes(s + Salt))).ToLowerInvariant();');
     L.push('var body = new Dictionary<string, string?> {');
     Object.keys(body).forEach(function(k){L.push('  ['+csq(k)+'] = '+(body[k]===null?'null':csq(body[k]))+',')});
@@ -345,7 +347,7 @@ function snippet(lang,endpoint,f){
   return L.join('\n')}
 function itemFields(){return {Table:state.table,Group:$('eg').value,Id:$('ei').value,Data:getData(),Ext1:$('e1').value,Ext2:$('e2').value,Ext3:$('e3').value}}
 function renderSnip(){$('snipOut').textContent=snippet($('snipLang').value,$('snipAct').value,itemFields())}
-$('snipLang').onchange=renderSnip;$('snipAct').onchange=renderSnip;$('snipDetails').addEventListener('toggle',function(){if($('snipDetails').open)renderSnip()});
+$('snipLang').onchange=renderSnip;$('snipAct').onchange=renderSnip;$('snipDetails').addEventListener('toggle',function(){if($('snipDetails').open)ensureCreds().then(renderSnip)});
 $('snipCopy').onclick=function(){copyText($('snipOut').textContent)};
 
 /* export */
@@ -409,7 +411,7 @@ var toolInit=false;
 function toolFields(){return {Table:$('tTable').value,Group:$('tGroup').value,Id:$('tId').value,Data:$('tData').value,Ext1:$('tE1').value,Ext2:$('tE2').value,Ext3:$('tE3').value}}
 function toolEp(){return $('tEp').value}
 function syncToolForm(){var e=EP[toolEp()];['Group','Id','Data','Ext1','Ext2','Ext3'].forEach(function(k){var box=$('tf'+k);if(box)box.classList.toggle('hidden',e.fields.indexOf(k)<0)});renderToolSnippet()}
-function initTools(){if(!toolInit){toolInit=true;if(state.table)$('tTable').value=state.table}syncToolForm()}
+function initTools(){if(!toolInit){toolInit=true;if(state.table)$('tTable').value=state.table}syncToolForm();ensureCreds().then(renderToolSnippet)}
 $('tEp').onchange=syncToolForm;
 ['tTable','tGroup','tId','tData','tE1','tE2','tE3'].forEach(function(id){$(id).addEventListener('input',renderToolSnippet)});
 $('tLang').onchange=renderToolSnippet;$('tCopy').onclick=function(){copyText($('tCode').textContent)};
@@ -442,7 +444,13 @@ $('secForm').onsubmit=function(e){e.preventDefault();note('secMsg','');
     $('sp').value='';$('sg').value='0';state.settings=r;renderSettings();fillSecInputs();note('secMsg',t('sec_saved'),'ok')}).catch(function(err){note('secMsg',errMsg(err))})};
 
 /* docs */
-function loadDocs(){if($('guide').textContent)return;fetch('/cp/docs.md',{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(x){$('guide').textContent=x})}
+var docsCache={};
+function docsUrl(){return state.lang==='zh'?'/cp/docs.zh-tw.md':'/cp/docs.md'}
+function renderDocs(){var u=docsUrl();
+  if(docsCache[u]!==undefined){$('guide').textContent=docsCache[u];return}
+  fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(x){docsCache[u]=x;if(docsUrl()===u)$('guide').textContent=x})}
+function loadDocs(){renderDocs()}
+$('docsCopy').onclick=function(){var u=docsUrl();var go=function(){copyText(docsCache[u]||'')};if(docsCache[u]!==undefined)go();else fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(x){docsCache[u]=x;go()})};
 
 /* keyboard shortcuts */
 document.addEventListener('keydown',function(e){

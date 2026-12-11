@@ -48,9 +48,9 @@ Client ──(HTTPS + MD5 簽章)──▶ Cloudflare Worker (FALI) ──▶ D1
 - **總覽**:資料表數量、資料庫大小、簽章來源、各資料表筆數。
 - **資料管理**:分頁瀏覽、搜尋、新增 / 編輯 / 刪除、批次刪除、JSON / CSV **匯入與匯出**。
 - **Monaco 編輯器**:Data 欄位自動辨識 JSON、語法高亮、格式化 / 壓縮、一鍵複製。
-- **API 簽章測試工具**:自動算簽章、直接送出請求、驗證回應簽章,並產生 curl / JavaScript / C# / Python 範例。
+- **API 簽章測試工具**:自動算簽章、直接送出請求、驗證回應簽章,並產生 curl / JavaScript / C# / Python 範例(範例會帶入後台目前設定的 HashToken 與 Salt)。
 - **安全設定**:線上修改 HashToken 與 Salt,支援舊值保留期(秒)。
-- **API 文件**:內建給開發者與 coding agent 閱讀的完整 Markdown,可一鍵下載。
+- **API 文件**:內建給開發者與 AI coding agent 的完整指南(繁體中文版與英文版),可預覽、下載、一鍵複製當 prompt。
 - 登入保護:預設帳密強制改密碼、PBKDF2-SHA256 雜湊、連續錯誤鎖定、**Cloudflare Turnstile** 人機驗證、CSRF 防護、CSP。
 
 ---
@@ -317,7 +317,7 @@ Console.WriteLine(await res.Content.ReadAsStringAsync());
 | **資料** | 資料表切換 / 建立 / 刪除(僅空表,`maindata` 不可刪);Group + Id 前綴搜尋;新增、編輯、刪除;勾選批次刪除;匯入 / 匯出;Monaco 編輯器;程式碼範例 |
 | **API 工具** | 計算簽章、送出真實請求、驗證回應簽章、產生 curl / JS / C# / Python 範例 |
 | **安全設定** | 查看與修改 HashToken、Salt;舊值保留秒數(0 = 立即失效,最長 2,592,000);修改前需再輸入登入密碼 |
-| **API 文件** | 預覽與下載 `FALI-API-GUIDE.md`(給開發者與 coding agent) |
+| **API 文件** | 預覽、下載或一鍵複製 API 指南(**繁體中文版 `FALI-API-GUIDE.zh-TW.md` 與英文版 `FALI-API-GUIDE.md`**),可直接當作提示(prompt)交給開發者與 AI coding agent;預覽跟著介面語言切換 |
 
 快捷鍵:`/` 聚焦搜尋、`n` 新增資料、`?` 顯示說明。
 

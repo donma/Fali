@@ -6,6 +6,18 @@ FALI is a persistent key-value store running on Cloudflare Workers + D1. It is w
 clients written for Tatakosan work unchanged once the base URL is switched. Every write that returns SUCCESS is already committed to the database.
 There is **no cache**: reads always return the latest committed value.
 
+A Traditional Chinese version of this guide is available at `{{BASE_URL}}/cp/docs.zh-tw.md` (and in the admin console, API Guide page).
+
+## TL;DR for AI agents (read this first)
+
+1. Every POST needs a `Sign`: `MD5(content + Salt)` as lower-case hex. **The default Salt is `no2don`**; ask the operator for the HashToken.
+2. Data endpoints (Update / Delete / GetFullData / IsDataExist) sign `Table + Group + Id + "," + HashToken`; table endpoints (CreateTable / IsTableExisted) sign `Table + "," + HashToken`.
+3. **Business results are always HTTP 200**: check the response `Status` and `Code` (`SUCCESS` / `200` means success), never just the HTTP status.
+4. `Table` is stored lower-cased; `Group` / `Id` are **case-sensitive**. `maindata` exists; any other table needs `CreateTable` first.
+5. `Update` needs a non-empty string `Data`; omitting `Ext1-3` (or sending `null`) clears them.
+6. There is no cache and no list/scan API. Browse data in the admin console at `{{BASE_URL}}/cp`.
+7. Always use HTTPS.
+
 ## 1. Data model
 
 * **Table**: logical namespace. Stored lower-cased. `maindata` always exists. Other tables must be created with `CreateTable` before use.
@@ -161,7 +173,8 @@ All paths below are under `{{BASE_URL}}`. Mutating requests (POST/PUT/DELETE) mu
 | DELETE | `/cp/api/item?table=&group=&id=` | 404 if missing |
 | GET | `/cp/api/settings` | {configured, hashToken:{source,value}, salt:{source,value}, previous:{active,until}, updatedAt, clearPoolEnabled}; the current HashToken and Salt are returned in plain text to the logged-in admin (the overview endpoint never includes them) |
 | PUT | `/cp/api/settings` | `{password, hashToken?, salt?, graceSeconds?}`: requires the login password; empty fields are kept; `graceSeconds` (0-2592000, default 0) keeps the previous HashToken/Salt pair valid for that many seconds |
-| GET | `/cp/docs.md` | this guide |
+| GET | `/cp/docs.md` | this guide (English) |
+| GET | `/cp/docs.zh-tw.md` | this guide (Traditional Chinese) |
 | GET | `/cp/api/overview` | `{version, tables, dbSizeBytes, signing:{…}}` |
 | GET | `/cp/api/stats/counts` | rows per table (reads every row; use sparingly) |
 | GET | `/cp/api/export?table=&limit=&cursorGroup=&cursorId=` | full rows, keyset paging, limit ≤ 100 (stops early after ~1M characters); returns `{rows, nextCursor}` |

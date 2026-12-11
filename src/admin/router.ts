@@ -5,7 +5,7 @@ import type { Content } from '../legacy/contracts';
 import { maxBodyBytes, type Env } from '../security';
 import { AdminStore, MAX_LIST, storageMessage, type AdminUser, type FullRow } from './admin-store';
 import { PBKDF2_ITERATIONS, constantTimeEqual, pbkdf2, randomHex, signSession, verifySession } from './crypto';
-import { GUIDE_MD } from './guide.generated';
+import { GUIDE_MD, GUIDE_ZH_MD } from './guide.generated';
 import { adminPage } from './ui';
 import { captchaEnabled, verifyTurnstile } from './turnstile';
 
@@ -199,11 +199,12 @@ async function adminData(req: Request, env: Env, store: AdminStore, url: URL, pa
   const limitBody = maxBodyBytes(env);
   const lowerName = (s: string | null): string | null => (s && s.length <= 128 ? s.toLowerCase() : null);
 
-  if (path === '/cp/docs.md' && req.method === 'GET') {
+  if ((path === '/cp/docs.md' || path === '/cp/docs.zh-tw.md') && req.method === 'GET') {
+    const zh = path === '/cp/docs.zh-tw.md';
     const h = secHeaders(traceId);
     h.set('Content-Type', 'text/markdown; charset=utf-8');
-    h.set('Content-Disposition', 'attachment; filename="FALI-API-GUIDE.md"');
-    return new Response(GUIDE_MD.replaceAll('{{BASE_URL}}', url.origin), { status: 200, headers: h });
+    h.set('Content-Disposition', `attachment; filename="${zh ? 'FALI-API-GUIDE.zh-TW.md' : 'FALI-API-GUIDE.md'}"`);
+    return new Response((zh ? GUIDE_ZH_MD : GUIDE_MD).replaceAll('{{BASE_URL}}', url.origin), { status: 200, headers: h });
   }
 
   if (path === '/cp/api/tables') {

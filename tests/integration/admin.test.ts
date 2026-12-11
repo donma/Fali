@@ -188,6 +188,30 @@ describe('admin CRUD', () => {
     expect(GUIDE_MD).toContain('{{BASE_URL}}');
   });
 
+  it('serves the Traditional Chinese guide too, with the same endpoints documented', async () => {
+    expect((await adm('GET', '/cp/docs.zh-tw.md', undefined, { cookie: null })).status).toBe(401);
+    const r = await adm('GET', '/cp/docs.zh-tw.md');
+    expect(r.status).toBe(200);
+    expect(r.headers.get('content-disposition')).toContain('FALI-API-GUIDE.zh-TW.md');
+    expect(r.headers.get('content-type')).toContain('text/markdown');
+    const zh = await r.text();
+    expect(zh).toContain('給 AI Agent 的重點摘要');
+    expect(zh).toContain('https://fali.test');
+    expect(zh).not.toContain('{{BASE_URL}}');
+    const en = await (await adm('GET', '/cp/docs.md')).text();
+    const paths = (s: string) => [...new Set([...s.matchAll(/`(\/(?:api|cp)\/[A-Za-z/.\-]+)/g)].map((m) => m[1]))].sort();
+    expect(paths(zh)).toEqual(paths(en));
+    expect(en).toContain('/cp/docs.zh-tw.md');
+  });
+
+  it('admin page builds code snippets from the configured credentials instead of fixed placeholders', async () => {
+    const html = await (await adm('GET', '/cp', undefined, { cookie: null })).text();
+    expect(html).toContain('function creds()');
+    expect(html).toContain('ensureCreds()');
+    expect(html).not.toContain("SALT='YOUR_SALT'");
+    expect(html).not.toContain('"YOUR_SALT"');
+  });
+
   it('logout invalidates the session', async () => {
     const old = cookie;
     expect((await adm('POST', '/cp/api/logout')).status).toBe(200);

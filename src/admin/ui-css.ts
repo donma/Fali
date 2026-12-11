@@ -11,7 +11,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:10px 18px;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 header.top h1{font-size:1.05rem;margin:0 auto 0 0;font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 14px;border:1px solid var(--border);background:var(--panel);border-radius:10px;cursor:pointer;white-space:nowrap;transition:border-color .15s,transform .05s}
-.btn:hover{border-color:var(--accent)}.btn:active{transform:translateY(1px)}
+a.btn{text-decoration:none;color:inherit}a.btn.primary{color:#fff}.btn:hover{border-color:var(--accent)}.btn:active{transform:translateY(1px)}
 .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;font-weight:600}
 .btn.danger{color:var(--danger)}.btn.sm{min-height:32px;padding:3px 10px;font-size:.85rem}.btn:disabled{opacity:.5;cursor:not-allowed}
 .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}

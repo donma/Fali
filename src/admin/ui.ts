@@ -86,7 +86,7 @@ export function adminPage(nonce: string, siteKey = ''): string {
 <label><span data-i18n="f_pw"></span><input id="sp" type="password" autocomplete="current-password" required></label>
 <div id="secMsg" class="hidden"></div><div class="row"><button class="btn primary" type="submit" data-i18n="save"></button></div></form></div></section>
 
-<section id="view_docs" class="card pad docs hidden"><div class="row mb10"><a class="btn primary" href="/cp/docs.md" download="FALI-API-GUIDE.md" data-i18n="docs_dl">下載 FALI-API-GUIDE.md</a><span class="muted" data-i18n="docs_hint"></span></div><pre id="guide"></pre></section>
+<section id="view_docs" class="card pad docs hidden"><div class="row mb10"><a class="btn primary" id="dlZh" href="/cp/docs.zh-tw.md" download="FALI-API-GUIDE.zh-TW.md" data-i18n="docs_dl_zh">下載中文版</a><a class="btn primary" id="dlEn" href="/cp/docs.md" download="FALI-API-GUIDE.md" data-i18n="docs_dl">下載英文版</a><button class="btn" id="docsCopy" type="button" data-i18n="docs_copy">複製全文</button></div><p class="muted m0 mb10" data-i18n="docs_hint"></p><pre id="guide"></pre></section>
 </main></div>
 
 <dialog id="dlg"><form id="dForm" method="dialog"><h2 id="dTitle" class="m0"></h2>
