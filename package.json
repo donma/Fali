@@ -1,0 +1,27 @@
+{
+  "name": "fali",
+  "version": "1.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Cloudflare-native persistent Key-Value API Server, Tatakosan-compatible",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:isolation": "node tests/isolation/check.mjs",
+    "test:all": "npm run typecheck && npm test && npm run test:isolation",
+    "dev": "wrangler dev",
+    "migrate:local": "wrangler d1 migrations apply fali-db --local",
+    "deploy:check": "node tools/deploy/deploy.mjs check",
+    "deploy:cf": "node tools/deploy/deploy.mjs deploy",
+    "backup": "wrangler d1 export fali-db --remote --output"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.2",
+    "@cloudflare/workers-types": "^4.20260101.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.173.0"
+  }
+}

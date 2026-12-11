@@ -1,0 +1,15 @@
+# Local secrets
+appsetting.json
+appsetting.*.local.json
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+node_modules/
+.wrangler/
+dist/
+
+# Internal planning document (not published)
+fali-implementation-spec-v1.1.md
+
